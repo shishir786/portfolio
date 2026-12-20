@@ -1,10 +1,13 @@
 import { defineConfig } from 'astro/config';
-import vercel from '@astrojs/vercel';
+import node from '@astrojs/node';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  output: 'static', // pages prerendered; API routes opt out with `prerender = false`
-  adapter: vercel(),
-  server: { host: true },
-  vite: { plugins: [tailwindcss()] },
+  output: 'server',
+  adapter: node({ mode: 'standalone' }),
+  server: { host: '0.0.0.0', port: 3000 },
+  vite: {
+    plugins: [tailwindcss()],
+    server: { allowedHosts: true },
+  },
 });

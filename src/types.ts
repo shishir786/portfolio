@@ -7,6 +7,7 @@ export interface Project {
   icon: string;
   imageUrl?: string;
   demoUrl?: string;
+  appUrl?: string;
   githubUrl?: string;
   featured?: boolean;
   highlights?: string[];

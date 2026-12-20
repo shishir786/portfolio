@@ -4,15 +4,15 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
+    "dev": "astro dev --host 0.0.0.0 --port 3000",
     "build": "astro build",
-    "preview": "astro preview",
-    "start": "astro preview",
+    "preview": "astro preview --host 0.0.0.0 --port 3000",
+    "start": "HOST=0.0.0.0 PORT=3000 node ./dist/server/entry.mjs",
     "clean": "rm -rf dist .astro",
     "lint": "astro check"
   },
   "dependencies": {
-    "@astrojs/vercel": "^8.2.11",
+    "@astrojs/node": "^9.5.5",
     "@lucide/astro": "^1.80.0",
     "@tailwindcss/vite": "^4.1.14",
     "astro": "^5.0.0",
@@ -24,5 +24,13 @@
     "@astrojs/check": "^0.9.4",
     "@types/node": "^22.14.0",
     "typescript": "~5.8.2"
+  },
+  "overrides": {
+    "@volar/source-map": "2.4.34",
+    "@volar/language-core": "2.4.34",
+    "@volar/language-service": "2.4.34",
+    "@volar/language-server": "2.4.34",
+    "@volar/kit": "2.4.34",
+    "@volar/typescript": "2.4.34"
   }
 }

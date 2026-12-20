@@ -1,10 +1,10 @@
 ---
-import { ExternalLink, Server, Layers, Database, Monitor, CircleCheckBig, X, CodeXml as Code2, Car, ShieldAlert, ArrowUpRight } from '@lucide/astro';
+import { ExternalLink, Server, Layers, Database, Monitor, CircleCheckBig, X, CodeXml as Code2, Car, ShieldAlert, ArrowUpRight, Smartphone, Building } from '@lucide/astro';
 import Github from './icons/Github.astro';
 import { projects } from '../data/projects';
 
 const filters = ['All', 'Full Stack', 'Backend', 'Frontend', 'Desktop App', 'Graphics'] as const;
-const icons: Record<string, typeof Code2> = { ShieldAlert, Car, Server, Monitor, Database, Layers };
+const icons: Record<string, typeof Code2> = { ShieldAlert, Building, Car, Server, Monitor, Database, Layers };
 ---
 
 <section id="work" class="py-14 md:py-24 border-b border-white/[0.08] relative">
@@ -31,8 +31,8 @@ const icons: Record<string, typeof Code2> = { ShieldAlert, Car, Server, Monitor,
       </div>
     </div>
 
-    <!-- Grid: featured cards span 2 columns only while the "All" filter is active -->
-    <div id="project-grid" data-filter="All" class="group/grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <!-- Grid: balanced featured rows only while the "All" filter is active (6-col desktop grid) -->
+    <div id="project-grid" data-filter="All" class="group/grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
       {projects.map((project, idx) => {
         const Icon = icons[project.icon] ?? Code2;
         return (
@@ -45,15 +45,15 @@ const icons: Record<string, typeof Code2> = { ShieldAlert, Car, Server, Monitor,
             class:list={[
               'reveal surface-card surface-card-hover rounded-xl overflow-hidden flex flex-col justify-between cursor-pointer border border-white/[0.08] group focus:outline-none focus-visible:border-blue-400',
               project.featured
-                ? 'col-span-1 group-data-[filter=All]/grid:md:col-span-2 group-data-[filter=All]/grid:lg:col-span-2'
-                : 'col-span-1',
+                ? 'col-span-1 lg:col-span-2 group-data-[filter=All]/grid:md:col-span-1 group-data-[filter=All]/grid:lg:col-span-3'
+                : 'col-span-1 lg:col-span-2',
             ]}
             style={`--d: ${(idx % 3) * 80}ms`}
           >
             <div
               class:list={[
-                'relative w-full overflow-hidden bg-slate-950 border-b border-white/[0.06] h-48',
-                project.featured && 'group-data-[filter=All]/grid:h-64 group-data-[filter=All]/grid:sm:h-72',
+                'relative w-full overflow-hidden bg-slate-950 border-b border-white/[0.06] h-48 shrink-0',
+                project.featured && 'group-data-[filter=All]/grid:h-60 group-data-[filter=All]/grid:sm:h-72',
               ]}
             >
               {project.imageUrl ? (
@@ -112,7 +112,7 @@ const icons: Record<string, typeof Code2> = { ShieldAlert, Car, Server, Monitor,
                   ))}
                 </div>
 
-                <div class="flex items-center gap-4 pt-4 mt-2">
+                <div class="flex flex-wrap items-center gap-4 pt-4 mt-2">
                   {project.demoUrl && (
                     <a
                       href={project.demoUrl}
@@ -123,6 +123,18 @@ const icons: Record<string, typeof Code2> = { ShieldAlert, Car, Server, Monitor,
                     >
                       <ExternalLink class="w-3.5 h-3.5" />
                       <span>Live Platform</span>
+                    </a>
+                  )}
+                  {project.appUrl && (
+                    <a
+                      href={project.appUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-stop
+                      class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
+                    >
+                      <Smartphone class="w-3.5 h-3.5" />
+                      <span>Google Play</span>
                     </a>
                   )}
                   {project.githubUrl && (
@@ -233,6 +245,12 @@ const icons: Record<string, typeof Code2> = { ShieldAlert, Car, Server, Monitor,
           <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" class="btn-primary-action px-5 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2">
             <span>Visit Live Platform</span>
             <ExternalLink class="w-4 h-4" />
+          </a>
+        )}
+        {project.appUrl && (
+          <a href={project.appUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary-action px-5 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2">
+            <Smartphone class="w-4 h-4" />
+            <span>Get on Google Play</span>
           </a>
         )}
         {project.githubUrl && (
